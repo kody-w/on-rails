@@ -1,0 +1,384 @@
+{
+ "model": "Apple on-device model, macOS 27.2.1 (26B131)",
+ "compiled_workflows": {
+  "Base64": {
+   "ok": 38,
+   "of": 40,
+   "wrong": 0,
+   "certified": false,
+   "seed": 8
+  },
+  "CaseConvert": {
+   "ok": 40,
+   "of": 40,
+   "wrong": 0,
+   "certified": true,
+   "seed": 8
+  },
+  "CaseConvertThenBase64": {
+   "ok": 40,
+   "of": 40,
+   "wrong": 0,
+   "certified": true,
+   "seed": 8
+  },
+  "EpochConvert": {
+   "ok": 40,
+   "of": 40,
+   "wrong": 0,
+   "certified": true,
+   "seed": 8
+  },
+  "HashText": {
+   "ok": 40,
+   "of": 40,
+   "wrong": 0,
+   "certified": true,
+   "seed": 8
+  },
+  "CaseConvertThenHashText": {
+   "ok": 34,
+   "of": 40,
+   "wrong": 6,
+   "certified": false,
+   "seed": 8
+  },
+  "TextStats": {
+   "ok": 39,
+   "of": 40,
+   "wrong": 0,
+   "certified": false,
+   "seed": 8
+  },
+  "CaseConvertThenTextStats": {
+   "ok": 40,
+   "of": 40,
+   "wrong": 0,
+   "certified": true,
+   "seed": 8
+  },
+  "WebFetch": {
+   "ok": 40,
+   "of": 40,
+   "wrong": 0,
+   "certified": true,
+   "seed": 8
+  },
+  "WebFetchThenBase64": {
+   "ok": 40,
+   "of": 40,
+   "wrong": 0,
+   "certified": true,
+   "seed": 8
+  },
+  "StoryWriterThenStoryCheckThenMarkdownToSlidesThenBookPress": {
+   "ok": 16,
+   "of": 40,
+   "wrong": 21,
+   "certified": false,
+   "seed": 8
+  }
+ },
+ "steps_first": {
+  "guide/Base64": [
+   24,
+   40
+  ],
+  "guide/CaseConvert": [
+   40,
+   40
+  ],
+  "guide/ContextMemory": [
+   34,
+   40
+  ],
+  "guide/EpochConvert": [
+   40,
+   40
+  ],
+  "guide/HackerNews": [
+   40,
+   40
+  ],
+  "guide/HashText": [
+   40,
+   40
+  ],
+  "guide/ManageMemory": [
+   40,
+   40
+  ],
+  "guide/TextStats": [
+   40,
+   40
+  ],
+  "guide/WebFetch": [
+   40,
+   40
+  ],
+  "guide/missing value": [
+   30,
+   36
+  ],
+  "pick/Base64": [
+   23,
+   40
+  ],
+  "pick/CaseConvert": [
+   25,
+   40
+  ],
+  "pick/ContextMemory": [
+   16,
+   40
+  ],
+  "pick/EpochConvert": [
+   40,
+   40
+  ],
+  "pick/HackerNews": [
+   13,
+   40
+  ],
+  "pick/HashText": [
+   39,
+   40
+  ],
+  "pick/ManageMemory": [
+   15,
+   40
+  ],
+  "pick/TextStats": [
+   33,
+   40
+  ],
+  "pick/WebFetch": [
+   40,
+   40
+  ],
+  "pick/missing value": [
+   30,
+   36
+  ],
+  "pick/just talk": [
+   36,
+   40
+  ],
+  "pick/two steps": [
+   32,
+   40
+  ],
+  "alone/Base64": [
+   14,
+   40
+  ],
+  "alone/CaseConvert": [
+   0,
+   40
+  ],
+  "alone/ContextMemory": [
+   40,
+   40
+  ],
+  "alone/EpochConvert": [
+   39,
+   40
+  ],
+  "alone/HackerNews": [
+   40,
+   40
+  ],
+  "alone/HashText": [
+   40,
+   40
+  ],
+  "alone/ManageMemory": [
+   17,
+   40
+  ],
+  "alone/TextStats": [
+   4,
+   40
+  ],
+  "alone/WebFetch": [
+   40,
+   40
+  ],
+  "alone/missing value": [
+   13,
+   36
+  ],
+  "alone/just talk": [
+   27,
+   40
+  ],
+  "alone/two steps": [
+   0,
+   40
+  ]
+ },
+ "steps_now": {
+  "guide/Base64": [
+   39,
+   40
+  ],
+  "guide/CaseConvert": [
+   40,
+   40
+  ],
+  "guide/ContextMemory": [
+   36,
+   40
+  ],
+  "guide/EpochConvert": [
+   40,
+   40
+  ],
+  "guide/HackerNews": [
+   40,
+   40
+  ],
+  "guide/HashText": [
+   40,
+   40
+  ],
+  "guide/ManageMemory": [
+   40,
+   40
+  ],
+  "guide/TextStats": [
+   40,
+   40
+  ],
+  "guide/WebFetch": [
+   40,
+   40
+  ],
+  "guide/missing value": [
+   36,
+   36
+  ],
+  "pick/Base64": [
+   40,
+   40
+  ],
+  "pick/CaseConvert": [
+   39,
+   40
+  ],
+  "pick/ContextMemory": [
+   40,
+   40
+  ],
+  "pick/EpochConvert": [
+   40,
+   40
+  ],
+  "pick/HackerNews": [
+   39,
+   40
+  ],
+  "pick/HashText": [
+   40,
+   40
+  ],
+  "pick/ManageMemory": [
+   19,
+   40
+  ],
+  "pick/TextStats": [
+   40,
+   40
+  ],
+  "pick/WebFetch": [
+   40,
+   40
+  ],
+  "pick/missing value": [
+   36,
+   36
+  ],
+  "pick/just talk": [
+   32,
+   40
+  ],
+  "pick/two steps": [
+   37,
+   40
+  ],
+  "alone/Base64": [
+   14,
+   40
+  ],
+  "alone/CaseConvert": [
+   0,
+   40
+  ],
+  "alone/ContextMemory": [
+   40,
+   40
+  ],
+  "alone/EpochConvert": [
+   40,
+   40
+  ],
+  "alone/HackerNews": [
+   40,
+   40
+  ],
+  "alone/HashText": [
+   40,
+   40
+  ],
+  "alone/ManageMemory": [
+   12,
+   40
+  ],
+  "alone/TextStats": [
+   4,
+   40
+  ],
+  "alone/WebFetch": [
+   40,
+   40
+  ],
+  "alone/missing value": [
+   13,
+   36
+  ],
+  "alone/just talk": [
+   27,
+   40
+  ],
+  "alone/two steps": [
+   0,
+   40
+  ]
+ },
+ "one_correction": {
+  "Base64": {
+   "right": 32,
+   "asks which part": 4,
+   "wrong": 4,
+   "of": 40
+  },
+  "CaseConvert": {
+   "right": 40,
+   "asks which part": 0,
+   "wrong": 0,
+   "of": 40
+  },
+  "CaseConvertThenHashText": {
+   "right": 38,
+   "asks which part": 0,
+   "wrong": 2,
+   "of": 40
+  },
+  "StoryWriterThenStoryCheckThenMarkdownToSlidesThenBookPress": {
+   "right": 27,
+   "asks which part": 9,
+   "wrong": 4,
+   "of": 40
+  }
+ }
+}

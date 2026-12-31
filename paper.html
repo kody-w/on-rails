@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>On Rails</title>
+<meta name="description" content="RAPP paper, part 7. A recorded chat from an advanced model becomes a fixed workflow. The small model on the device only fills in the blanks, and the person checks them before anything runs.">
+<meta property="og:title" content="On Rails · RAPP paper, part 7">
+<meta property="og:description" content="The story is already written. The small model only listens for the names.">
+<style>
+/* One reading column, a lab report. */
+:root {
+  --bg: #fcfcfb; --ink: #0b0b0b; --muted: #52514e; --rule: #e3e1dc; --panel: #f3f2ee;
+  --cp: #1baf7a; --accent: #2a78d6; --line-strong: #9a988f;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1a19; --ink: #f0efec; --muted: #c3c2b7; --rule: #34332f; --panel: #232321;
+    --cp: #199e70; --accent: #3987e5; --line-strong: #6f6d66; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1a1a19; --ink: #f0efec; --muted: #c3c2b7; --rule: #34332f; --panel: #232321;
+  --cp: #199e70; --accent: #3987e5; --line-strong: #6f6d66; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 var(--body); }
+main { max-width: 760px; margin: 0 auto; padding-inline: 20px; padding-block: 40px 96px; }
+.series { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 500 14px/1.4 var(--display); margin: 0 0 28px; }
+header { border-bottom: 2px solid var(--ink); padding-bottom: 28px; margin-bottom: 30px; }
+.kicker { font: 600 13px/1.4 var(--display); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+h1 { font: 700 clamp(44px, 9vw, 76px)/0.98 var(--display); letter-spacing: -0.01em; margin: 0 0 16px; text-wrap: balance; }
+.dek { font-size: 21px; line-height: 1.45; color: var(--muted); margin: 0 0 16px; max-width: 34em; }
+.meta { font: 500 14px/1.4 var(--display); color: var(--muted); margin: 0 0 6px; }
+.subtitle { font: 600 clamp(24px, 4.4vw, 34px)/1.15 var(--display); margin: 0 0 16px; text-wrap: balance; }
+.summary { font-size: 19px; line-height: 1.5; margin: 0 0 26px; }
+h2 { font: 600 28px/1.15 var(--display); margin: 56px 0 12px; text-wrap: balance; }
+h3 { font: 600 19px/1.3 var(--display); margin: 28px 0 6px; letter-spacing: .01em; }
+p, li { max-width: 40em; }
+ul, ol { padding-left: 1.2em; }
+li { margin: 6px 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+b, strong { font-weight: 600; }
+code { font: 0.86em var(--mono); background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+.short { background: var(--panel); border-left: 4px solid var(--accent); padding: 18px 22px 10px; margin: 0 0 8px; }
+.short h2 { margin-top: 0; font-size: 20px; }
+.claim { background: var(--panel); border-left: 4px solid var(--line-strong); padding: 14px 20px; margin: 22px 0; font-size: 16px; }
+figure { margin: 26px 0 30px; }
+figcaption { font: 500 14px/1.45 var(--display); color: var(--muted); margin-top: 8px; letter-spacing: .01em; }
+.tw { overflow-x: auto; margin: 18px 0 26px; }
+table { border-collapse: collapse; width: 100%; font: 15px/1.4 var(--display); }
+th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1.5px solid var(--ink); padding: 8px 10px 6px 0; vertical-align: bottom; }
+td { border-bottom: 1px solid var(--rule); padding: 7px 10px 7px 0; vertical-align: top; }
+blockquote { margin: 18px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--accent); font-style: italic; }
+code.seal { display: inline-block; max-width: 100%; overflow-wrap: anywhere; word-break: break-all; margin: 4px 0; }
+.refs { font-size: 15px; line-height: 1.5; }
+footer { margin-top: 64px; border-top: 1px solid var(--rule); padding-top: 18px; font: 14px/1.5 var(--display); color: var(--muted); }
+.stage { position: relative; width: 100%; aspect-ratio: 16/7; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); overflow: hidden; }
+.stage[data-scene="mcp"] { aspect-ratio: 16/8; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage .lbl { position: absolute; transform: translate(-50%, -50%); font: 600 13px/1.2 var(--display); color: var(--muted); white-space: nowrap; pointer-events: none; letter-spacing: .01em; }
+.stage .lbl.start { transform: translate(0, -50%); }
+.stage .fallback { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; padding: 16px 22px; text-align: center; color: var(--muted); font: 15px/1.5 var(--display); }
+.stage.live .fallback { display: none; }
+@media (max-width: 640px) {
+  .stage { aspect-ratio: 16/9; }
+  .stage[data-scene="mcp"] { aspect-ratio: 3/5; }
+  .stage .lbl { font-size: 12px; }
+}
+@media (max-width: 520px) { body { font-size: 17px; } .dek { font-size: 19px; } .summary { font-size: 18px; } }
+@media print { .series { display: none; } .stage canvas, .stage .lbl { display: none; } .stage.live .fallback { display: flex; } figure, .claim { break-inside: avoid; } }
+</style>
+<style>code{overflow-wrap:anywhere}td,th{overflow-wrap:anywhere}details{margin:14px 0 20px;background:var(--panel);border-radius:6px;padding:10px 18px}details p,details li{font-size:16px}summary{font:600 15px/1.4 var(--display);cursor:pointer;color:var(--muted)}ol.alien li{margin:12px 0}.tag{font:600 12px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;border:1px solid var(--line-strong);color:var(--muted);margin-left:6px;white-space:nowrap}.tag.shown{border-color:var(--cp);color:var(--cp)}</style>
+<style id="anchor-links">
+[id]:target{background:#fff4d6;scroll-margin-top:16px}
+h2,h3,tr,li{scroll-margin-top:16px}
+.alink{opacity:0;margin-left:.4em;text-decoration:none;font-size:.8em;color:#9a6a2f;cursor:pointer;border:0;background:none}
+h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opacity:1}
+.alink.ok::after{content:" link copied";font-size:.75em}
+</style>
+</head>
+<body>
+<main>
+<nav class="series" aria-label="Series">
+  <a href="https://kody-w.github.io/frame-chains/paper.html">Part 1: Frame Chains</a>
+  <a href="https://kody-w.github.io/living-holograms/paper.html">Part 2: Living Holograms</a>
+  <a href="https://kody-w.github.io/thought-contracts/paper.html">Part 3: Thought Contracts</a>
+  <a href="https://kody-w.github.io/shared-presents/paper.html">Part 4: Working Sets</a>
+  <a href="https://kody-w.github.io/brainstem-controllers/paper.html">Part 5: Controllers</a>
+  <a href="https://kody-w.github.io/many-minds/paper.html">Part 6: Many Minds</a>
+  <a href="https://github.com/kody-w/on-rails">Source</a>
+</nav>
+<header>
+  <p class="kicker">RAPP paper · part 7 · December 2026</p>
+  <h1>On Rails</h1>
+  <p class="subtitle">The story is already written. The small model only listens for the names.</p>
+  <p class="dek">The AI that fits on a phone or a laptop is private, free to run and always there. It is also wrong too often to be trusted with a whole job. This part stops asking it to do the whole job. An advanced model does the work once. That chat becomes a fixed workflow with a few blanks in it. From then on, the small model has one task: find those blanks in what the person said. The person looks at them, and only then does code run the steps.</p>
+  <p class="meta">Part 7 of Frame Chains → Living Holograms → Thought Contracts → Working Sets → The Brainstem Controller Pattern → Many Minds, One Record → On Rails.</p>
+  <p class="meta">KodySI · 2026-12-31.</p>
+</header>
+
+<p class="summary"><b>In one sentence:</b> record a job once with an advanced model, compile the recording into one agent whose parameters are the blanks, let the on-device model fill in only those blanks, and let the person check them before anything runs. <b>Why it matters:</b> a small model that is often wrong can still be part of a product people can depend on, and the same product gets better when the device gets a better model.</p>
+
+<section class="short">
+  <h2 id="short">The short version</h2>
+  <ul>
+    <li id="short-agent"><b>A recorded chat is one big agent file.</b> What changes each time are its parameters. The recorded steps are its <code>perform()</code>.</li>
+    <li id="short-one"><b>The small model has one job.</b> It reads the conversation and fills in the blanks. It never sees the steps and never picks the next one.</li>
+    <li id="short-copy"><b>The model points, code copies.</b> Values are taken letter for letter from what the person said. What nobody said stays empty, and the person is asked.</li>
+    <li id="short-review"><b>The person always looks first.</b> One card shows every detail. No score, however high, removes it.</li>
+    <li id="short-again"><b>Every new try brings something new.</b> The person's words, or what a step said when it stopped, drive the next try.</li>
+    <li id="short-strikes"><b>Two strikes and the model steps aside.</b> The person fills in plain fields, and the same steps run. The worst case is an ordinary form.</li>
+    <li id="short-trust"><b>It says how far to trust it.</b> Every workflow shows its own counts, misses included.</li>
+    <li id="short-proof"><b>Certified, not assumed.</b> A workflow is certified for one exact model version, with wordings that were never used to improve it.</li>
+    <li id="short-numbers"><b>Measured, with a clear edge.</b> In ten small compiled workflows, Apple's on-device model filled in 391 of 400 forms exactly right. In the first real scenario, with six details in free wording, it got only 16 of 40. That is why the review and the two strikes are part of the design and not an extra.</li>
+  </ul>
+</section>
+
+<h2 id="series">1&nbsp;·&nbsp;Where the series arrives</h2>
+<p>This paper is the capstone. Each earlier part turns out to be one of its pieces.</p>
+<div class="tw"><table>
+<tr><th>Part</th><th>What it becomes here</th></tr>
+<tr><td><a href="https://kody-w.github.io/frame-chains/paper.html">Frame Chains</a> [1]</td><td>The recording. A job done once, kept as it happened, is the reference everything is compared with.</td></tr>
+<tr><td><a href="https://kody-w.github.io/living-holograms/paper.html">Living Holograms</a> [2]</td><td>The model chooses, <code>perform()</code> carries it out. Here the choice shrinks to the blanks.</td></tr>
+<tr><td><a href="https://kody-w.github.io/thought-contracts/paper.html">Thought Contracts</a> [3]</td><td>Abilities are files. So are workflows, questions, corrections and certificates.</td></tr>
+<tr><td><a href="https://kody-w.github.io/shared-presents/paper.html">Working Sets</a> [4]</td><td>Load only what the job needs. A chat here is opened for one workflow and nothing else.</td></tr>
+<tr><td><a href="https://kody-w.github.io/brainstem-controllers/paper.html">Controllers</a> [5]</td><td>A job is one agent file with tests. Here that file is made from a recording.</td></tr>
+<tr><td><a href="https://kody-w.github.io/many-minds/paper.html">Many Minds</a> [6]</td><td>The model wakes only where judgment is needed. And minds of different sizes work on the same record: a large one writes it, a small one uses it.</td></tr>
+</table></div>
+
+<h2 id="problem">2&nbsp;·&nbsp;The problem: right about half of the time</h2>
+<p>The usual way to use tools is free chat. The model reads a request, picks a tool, fills in its form, reads the result, decides whether it is finished, and words the answer. Each of those is a chance to go wrong. In these tests, Apple's on-device model did that correctly for 71 of 120 new requests (59%). These are the mistakes that kept coming back:</p>
+<ul>
+  <li id="p-claims"><b>Claims.</b> It said that something was saved when nothing had run.</li>
+  <li id="p-invents"><b>Inventions.</b> Asked to read "my web page", it filled in an address from an example. Asked to decode a text, it made up what the text might say.</li>
+  <li id="p-copies"><b>Bad copies.</b> Long codes came back with letters changed. A final full stop disappeared.</li>
+  <li id="p-more"><b>One step too many.</b> After doing what was asked, it went on to something nobody had asked for.</li>
+</ul>
+<p>A larger model makes fewer of these mistakes. But the larger model is not on the device. The question is what the small one can be trusted with today.</p>
+
+<h2 id="design">3&nbsp;·&nbsp;Design</h2>
+<h3 id="compile">3.1 · A recording becomes an agent</h3>
+<p>An advanced model does the job, and every step is kept: the request, the tool, the filled-in form, the result, the answer. Code then sorts each value by where it came from.</p>
+<div class="tw"><table>
+<tr><th>Where the value came from</th><th>What it becomes</th></tr>
+<tr><td>The person said it, or it is one of a few choices</td><td>A blank, asked for once for the whole workflow</td></tr>
+<tr><td>It is the whole result of an earlier step</td><td>A fixed connection. Code passes it on</td></tr>
+<tr><td>It never changes and nobody said it</td><td>Kept as recorded</td></tr>
+<tr><td>It was read out of an earlier result, or worded from it</td><td>A small second form, with its own card, once that result is there</td></tr>
+</table></div>
+<p>In 32 recorded workflows with 84 values, 67 were said by the person, were a choice or default, or were passed on whole. Only 17 needed a model to word or find something. In 22 of the 32, none did.</p>
+
+<h3 id="blanks">3.2 · The model fills in blanks</h3>
+<p>The blanks become one form that the model cannot break: choices are a fixed list and numbers are numbers. Apple's framework offers this as guided generation, and other local models take a JSON schema [7]. The model sees the request, the blanks, and the same blanks filled in for two or three recorded requests. It does not see the steps.</p>
+<p>Then code checks every value. A value that stands in the request is copied from there, letter for letter. An address nobody gave is refused. A value that comes from an example is refused. A thing that was said once cannot fill two blanks. Whatever is refused stays empty.</p>
+
+<h3 id="asks">3.3 · Empty blanks are asked for, one by one</h3>
+<p>The desk asks a plain question for each empty blank, and keeps going until the workflow has what it needs. This is an old idea. GUS, a travel assistant from 1977, asked questions until its frame was full [8]. What is new here is where the frame comes from: nobody designs it, it is compiled from a job that an advanced model really did.</p>
+
+<h3 id="review">3.4 · The person always looks first</h3>
+<p>All details stand on one card, in the words of the job and not of the tools. The person can change one, say what is wrong, or stop. A second card comes only before a step that would use something the person has not seen yet.</p>
+<p class="claim"><b>A review card is not a permission prompt.</b> "Allow this command?" asks for trust and gives a person nothing to work with. Asked often enough, people press yes without reading. A card shows the work itself, already filled in. Changing it steers this job, and is an example for the next one.</p>
+
+<h3 id="again">3.5 · Another go</h3>
+<p>People miss things, and steps fail. Asked the same question twice, a small model gives the same answer, so a new try must bring new information. There are three ways in:</p>
+<ol>
+  <li id="again-card"><b>On the card, before anything ran.</b> The person types the right value, or just says "it should be the beach".</li>
+  <li id="again-after"><b>After it ran.</b> The person says that something is not right. The workflow runs again with those words. Steps whose values did not change are not done twice.</li>
+  <li id="again-error"><b>When a step stops the line.</b> The step says why. The blank it names is asked for again, with that reason.</li>
+</ol>
+<p>Only blanks whose new value is in the person's words may change. When it is not clear which part is meant, the desk asks.</p>
+<p id="strikes"><b>Two strikes and the model steps aside.</b> When something is wrong a second time, the person gets the plain fields, with what was right still in them, and fills in the rest by hand. Code runs the same steps. The worst case of the design is an ordinary form, so a weak model can slow a person down but never block them.</p>
+
+<h3 id="trust">3.6 · An honest trust score</h3>
+<p>Not every workflow deserves the same trust, so each one says how far to trust it, before it starts and on its card. The score is words and counts, not one mysterious number: "often wrong. In its test: 16 of 40 exactly right, 21 with a wrong detail." It then adds how it went on this device: right the first time, after a change, filled in by hand, or not finished. A job that went past two strikes counts against it. A blank that people often change says so.</p>
+<p>Use on the device can lower the trust but never lift it above the test, and no score removes the review. The counts stay on the device and hold names of blanks, not what was in them.</p>
+
+<h3 id="cartridges">3.7 · Cartridges</h3>
+<p>A whole scenario is a folder of static files: the recorded chat, the line of agent files, the questions a person sees, and its own test. It is a cartridge. It works like a factory agent, where code runs a fixed row of stations. In a common kind of factory, a large model works at every station. Here the thinking was done once, when the cartridge was made.</p>
+<p>The model it follows is the game console. Gunpei Yokoi of Nintendo called his way of working "lateral thinking with withered technology": take modest parts that are well understood, and put the invention into how they are used [9]. The player sees the game, not the parts.</p>
+
+<h2 id="loop">4&nbsp;·&nbsp;The loop that improves it</h2>
+<ol>
+  <li id="loop-compare"><b>Compare.</b> The advanced model's form stands beside the small model's form, blank by blank, for requests with new values.</li>
+  <li id="loop-mend"><b>Mend.</b> A blank that differs gets a clearer description, or a check in code.</li>
+  <li id="loop-fresh"><b>Test again</b> with values it has not seen.</li>
+  <li id="loop-certify"><b>Certify</b> with wordings that were never used for mending. If anything is learned from that set, it is used up, and new wordings are written.</li>
+  <li id="loop-use"><b>Use.</b> Each person's corrections stay on their device and come first among the examples there.</li>
+</ol>
+<p>A workflow is certified when the low end of the 95% range [10] is 90% or more, which takes at least 35 right out of 35. A certificate counts for one workflow, exactly as it is, on one model version. Certified means good enough to fill in the card. It never means good enough to skip it.</p>
+
+<h2 id="practice">5&nbsp;·&nbsp;Reduction to practice</h2>
+<p>Everything below ran on the author's Mac at the end of December 2026 with Apple's on-device model (macOS 27.2.1) and simple tools. The recordings were made by Claude Opus 5.6.</p>
+
+<h3 id="r-certified">5.1 · Compiled workflows</h3>
+<p>Each row is 40 requests with new values, in wordings that were not used for mending. A form counts only when every blank is exactly right.</p>
+<div class="tw"><table>
+<tr><th>Workflow</th><th>Exactly right</th><th>Wrong value on the card</th><th>Certified</th></tr>
+<tr><td>Base64, both ways</td><td>38 of 40</td><td>0</td><td>no</td></tr>
+<tr><td>Change the case of a text</td><td>40 of 40</td><td>0</td><td>yes</td></tr>
+<tr><td>Change the case, then Base64</td><td>40 of 40</td><td>0</td><td>yes</td></tr>
+<tr><td>Computer time to date</td><td>40 of 40</td><td>0</td><td>yes</td></tr>
+<tr><td>Fingerprint of a text</td><td>40 of 40</td><td>0</td><td>yes</td></tr>
+<tr><td>Change the case, then fingerprint</td><td>34 of 40</td><td>6</td><td>no</td></tr>
+<tr><td>Count a text</td><td>39 of 40</td><td>0</td><td>no</td></tr>
+<tr><td>Change the case, then count</td><td>40 of 40</td><td>0</td><td>yes</td></tr>
+<tr><td>Read a web page</td><td>40 of 40</td><td>0</td><td>yes</td></tr>
+<tr><td>Read a web page, then Base64</td><td>40 of 40</td><td>0</td><td>yes</td></tr>
+<tr><td><b>Bedtime book, six details</b></td><td>16 of 40</td><td>21</td><td>no</td></tr>
+</table></div>
+<p>Seven of the ten small workflows are certified. Three of the four two-step ones got every form right, because code carries the result across. The fourth missed six, more than any other small workflow. The misses shown for it come from one sentence, "I name files in upper case. What is the SHA-1 of the name for …", where the choice was never stated as a wish. A single miss in 40 is enough to withhold a certificate.</p>
+
+<h3 id="r-freedom">5.2 · What more freedom costs</h3>
+<p>The same tools were tested at three steps: <b>guide</b> (the workflow is known), <b>pick</b> (the model also chooses the tool and knows when it is finished) and <b>alone</b> (no examples, no checks by code). "First" is before the checks for made-up values and extra steps were added, "now" is after.</p>
+<div class="tw"><table>
+<tr><th>Tool</th><th>Guide, first</th><th>Guide, now</th><th>Pick, first</th><th>Pick, now</th><th>Alone, now</th></tr>
+<tr><td>Base64</td><td>24 of 40</td><td>39 of 40</td><td>23 of 40</td><td>40 of 40</td><td>14 of 40</td></tr>
+<tr><td>Change the case</td><td>40 of 40</td><td>40 of 40</td><td>25 of 40</td><td>39 of 40</td><td>0 of 40</td></tr>
+<tr><td>Look up a memory</td><td>34 of 40</td><td>36 of 40</td><td>16 of 40</td><td>40 of 40</td><td>40 of 40</td></tr>
+<tr><td>Computer time to date</td><td>40 of 40</td><td>40 of 40</td><td>40 of 40</td><td>40 of 40</td><td>40 of 40</td></tr>
+<tr><td>News headlines</td><td>40 of 40</td><td>40 of 40</td><td>13 of 40</td><td>39 of 40</td><td>40 of 40</td></tr>
+<tr><td>Fingerprint</td><td>40 of 40</td><td>40 of 40</td><td>39 of 40</td><td>40 of 40</td><td>40 of 40</td></tr>
+<tr><td>Save to memory</td><td>40 of 40</td><td>40 of 40</td><td>15 of 40</td><td>19 of 40</td><td>12 of 40</td></tr>
+<tr><td>Count a text</td><td>40 of 40</td><td>40 of 40</td><td>33 of 40</td><td>40 of 40</td><td>4 of 40</td></tr>
+<tr><td>Read a web page</td><td>40 of 40</td><td>40 of 40</td><td>40 of 40</td><td>40 of 40</td><td>40 of 40</td></tr>
+<tr><td><i>Value missing: makes none up</i></td><td>30 of 36</td><td>36 of 36</td><td>30 of 36</td><td>36 of 36</td><td>13 of 36</td></tr>
+<tr><td><i>Just talk: runs nothing</i></td><td>–</td><td>–</td><td>36 of 40</td><td>32 of 40</td><td>27 of 40</td></tr>
+<tr><td><i>Two steps in one request</i></td><td>–</td><td>–</td><td>32 of 40</td><td>37 of 40</td><td>0 of 40</td></tr>
+</table></div>
+<p>Made-up values went from 6 in 36 to none while the checks are on. The needless extra step is gone for most tools, but not for saving to memory: asked to remember that "the falcon code is velvet-141", the model saved it and then went on to read the 141 as a computer time. Just talking scores lower than before because needless questions now count as misses. The last column has no checks, so it shows the model itself: some tools need no help at all, and others fail without it.</p>
+
+<h3 id="r-again">5.3 · One correction</h3>
+<p>A wrong value was planted on the card. A stand-in person, a script with four ways of saying it, then said what was wrong, once.</p>
+<div class="tw"><table>
+<tr><th>Workflow</th><th>Put right</th><th>Asks which part</th><th>Still wrong on the card</th></tr>
+<tr><td>Base64, both ways</td><td>32 of 40</td><td>4</td><td>4</td></tr>
+<tr><td>Change the case of a text</td><td>40 of 40</td><td>0</td><td>0</td></tr>
+<tr><td>Change the case, then fingerprint</td><td>38 of 40</td><td>0</td><td>2</td></tr>
+<tr><td>Bedtime book, six details</td><td>27 of 40</td><td>9</td><td>4</td></tr>
+</table></div>
+<p>Most mistakes go away with one sentence. In the book, six details give the model more room to change the wrong one, or half of the right one ("Mama" for "Mama and Baba"). A second mistake ends its part, and the person fills in the fields.</p>
+
+<h3 id="r-larger">5.4 · A larger local model gains less</h3>
+<div class="tw"><table>
+<tr><th>Setup</th><th>Apple's on-device model</th><th>Qwen4 35B, compressed</th></tr>
+<tr><td>Chooses and runs tools by itself</td><td>71 of 120 (59%)</td><td>103 of 120 (86%)</td></tr>
+<tr><td>The same, with better tool descriptions</td><td>80 of 120 (67%)</td><td>114 of 120 (95%)</td></tr>
+<tr><td>Forms and checks, no recordings</td><td>24 of 40 (60%)</td><td>30 of 40 (75%)</td></tr>
+<tr><td>Forms, checks and recordings</td><td>34 of 40 (85%)</td><td>35 of 40 (88%)</td></tr>
+<tr><td>Typical time with recordings</td><td>1.9 seconds</td><td>10.7 seconds</td></tr>
+</table></div>
+<p>These runs were made before workflows were compiled: the model still chose the tools. The recordings did the work, not the forms. With them, the small model came close to the large one at about a fifth of the time. The larger model did better still on its own with well-described tools, so rails are for small models.</p>
+
+<h3 id="r-book">5.5 · One real cartridge: a bedtime book</h3>
+<p>The first scenario makes a picture book for a child. The advanced model wrote the story once, with six blanks: the child, who comes along, a place, what feels scary, what helps, and who the book is from. One agent fills them in, one checks the story and can stop the line, one from the public agent registry lays out the pages, and one makes the book.</p>
+<blockquote>Could you make a goodnight book for my niece Romy? She's nervous about the big slide, and her knitted fox Juniper should be in it.</blockquote>
+<p>From that made-up request the model found the child and the worry. The desk asked four plain questions. One card, one yes, and the book was there. Then: "It should be the beach, not the lake." Only the place changed on the next card, and a second book was made beside the first.</p>
+<p>That run went well. The test did not. With wordings that had never been used for tuning, 16 of 40 cards were exactly right, and 21 had a wrong detail on them. The model filled in what helps when nobody had said it, and when a sentence began with the companion, it took the companion for the child. In the last round of mending, the same workflow had reached 23 of 24. So the tuning score said little about new wordings, and the book is not certified.</p>
+<p>What follows for the design is simple. Six details in one free sentence are too much for this model today. Asking for them one at a time from the start, and reading from free text only what is certain, is the next version. Until then the person's look at the card is what keeps a wrong name out of a child's book.</p>
+
+<h3 id="r-wrong">5.6 · What did not work</h3>
+<ul>
+  <li id="w-finished"><b>Asking the model whether it is finished.</b> For 43 requests with one job, two versions of that question were right 23 and 6 times. Leaving it to the tool choice was right 36 times. What helped was code: a second tool is offered only when the request has a word for it.</li>
+  <li id="w-twice"><b>Asking the model once more about an empty blank.</b> It found something nobody had said. With that extra question the book got 28 of 40 in its certificate test, with ten wrong values on cards. It was removed.</li>
+  <li id="w-forms"><b>Forms alone.</b> Without recorded examples they barely helped the small model: 60% against 59%.</li>
+  <li id="w-tuned"><b>Trusting a tuning score.</b> The bedtime book went from 23 of 24 in tuning to 16 of 40 in the test with new wordings.</li>
+  <li id="w-free"><b>Trusting a first score.</b> The benchmark counted a needless question as a right ending. It was made stricter before the second run.</li>
+</ul>
+
+<h2 id="grow">6&nbsp;·&nbsp;As the models on devices grow</h2>
+<p>The cartridge stays the same. What changes is how much of the card is filled in, and only by evidence.</p>
+<div class="tw"><table>
+<tr><th>Step</th><th>The model may</th><th>It moves up when</th></tr>
+<tr><td>1. Blanks (now)</td><td>find the blanks of a workflow the person picked</td><td>the workflow is certified</td></tr>
+<tr><td>2. Which one</td><td>also suggest the right cartridge</td><td>it picks the right one, or none, in fresh tests</td></tr>
+<tr><td>3. Own words</td><td>also word small free parts, shown on the card</td><td>people nearly always leave them as they are</td></tr>
+<tr><td>4. New lines</td><td>also draft a new chain of known steps</td><td>its drafts hold up beside recorded ones</td></tr>
+</table></div>
+<p>At every step the person reviews. A better model means fewer questions and fewer corrections, in the same product. It should also be honest about where it stands: the page tells people that a small model is listening and that it gets things wrong sometimes. A companion that says so, and asks, is easier to trust than one that is sure.</p>
+
+<h2 id="limits">7&nbsp;·&nbsp;Limitations</h2>
+<ul>
+  <li id="l-one"><b>One Mac, one day, simple tools.</b> No phone was tested. Most workflows here are small, and only one is a scenario a person would want for itself.</li>
+  <li id="l-known"><b>Only known work.</b> A new kind of job still needs an advanced model once.</li>
+  <li id="l-author"><b>The same AI made the recordings, the wordings and the tests.</b> Certificate wordings were kept apart, but they are not from real users.</li>
+  <li id="l-person"><b>The person was simulated.</b> The correction test uses a script. Whether people keep reading a card that is nearly always right was not measured.</li>
+  <li id="l-trust"><b>The trust score is new.</b> Its rules are tested, but no real use has filled it yet.</li>
+  <li id="l-compare"><b>The scores in 5.1, 5.2 and 5.4 come from different question sets.</b> They show the direction, not an exact gain.</li>
+  <li id="l-first"><b>Mending looked at misses.</b> The checks in 5.2 were written after reading the first run. The second run has new values but the same sentence patterns.</li>
+  <li id="l-code"><b>The implementation is not public yet.</b> This page is the description and the results.</li>
+</ul>
+
+<h2 id="conclusion">8&nbsp;·&nbsp;Conclusion</h2>
+<p>A small model does not have to be a poor copy of a large one, and it does not have to be right every time. Give it one thing to do, let code do what code does exactly, and let the person have the last look. Then the recorded work of an advanced model becomes something a modest device can repeat for anyone, with their own details in it. The rails carry the work. The person steers. And when the next device brings a better model, the same cartridge simply asks fewer questions.</p>
+
+<h2 id="references">9&nbsp;·&nbsp;References</h2>
+<ol>
+<li id="ref-1">K. Wildfeuer. <a href="https://kody-w.github.io/frame-chains/paper.html">Frame Chains</a>. RapterBox LLC, 2026.</li>
+<li id="ref-2">K. Wildfeuer. <a href="https://kody-w.github.io/living-holograms/paper.html">Living Holograms</a>. RapterBox LLC, 2026.</li>
+<li id="ref-3">K. Wildfeuer. <a href="https://kody-w.github.io/thought-contracts/paper.html">Thought Contracts</a>. RapterBox LLC, 2026.</li>
+<li id="ref-4">K. Wildfeuer. <a href="https://kody-w.github.io/shared-presents/paper.html">Working Sets</a>. RapterBox LLC, 2026.</li>
+<li id="ref-5">KodySI. <a href="https://kody-w.github.io/brainstem-controllers/paper.html">The Brainstem Controller Pattern</a>. 2026.</li>
+<li id="ref-6">KodySI. <a href="https://kody-w.github.io/many-minds/paper.html">Many Minds, One Record</a>. 2026.</li>
+<li id="ref-7">Apple. <a href="https://developer.apple.com/documentation/foundationmodels/generating-swift-data-structures-with-guided-generation">Generating Swift data structures with guided generation</a>. Foundation Models documentation.</li>
+<li id="ref-8">D. G. Bobrow, R. M. Kaplan, M. Kay, D. A. Norman, H. Thompson, T. Winograd. GUS, A Frame-Driven Dialog System. <i>Artificial Intelligence</i> 8(2), 155–173, 1977.</li>
+<li id="ref-9"><a href="https://en.wikipedia.org/wiki/Gunpei_Yokoi">Gunpei Yokoi</a>. Wikipedia, on his philosophy as told in the book Yokoi Gunpei Game House.</li>
+<li id="ref-10">E. B. Wilson. Probable Inference, the Law of Succession, and Statistical Inference. <i>Journal of the American Statistical Association</i> 22(158), 209–212, 1927.</li>
+</ol>
+<footer>
+<p>RAPP paper · part 7 of <a href="https://kody-w.github.io/frame-chains/paper.html">Frame Chains</a> → <a href="https://kody-w.github.io/living-holograms/paper.html">Living Holograms</a> → <a href="https://kody-w.github.io/thought-contracts/paper.html">Thought Contracts</a> → <a href="https://kody-w.github.io/shared-presents/paper.html">Working Sets</a> → <a href="https://kody-w.github.io/brainstem-controllers/paper.html">The Brainstem Controller Pattern</a> → <a href="https://kody-w.github.io/many-minds/paper.html">Many Minds, One Record</a> → On Rails · © 2026 RapterBox LLC</p>
+</footer>
+</main>
+<script id="anchor-links-js">
+for(const el of document.querySelectorAll('h2[id],h3[id],tr[id],li[id]')){
+ const b=document.createElement('button');b.className='alink';b.type='button';b.textContent='#';
+ b.title='Copy a link to this part';b.setAttribute('aria-label','Copy a link to this part');
+ b.onclick=e=>{e.preventDefault();const u=location.href.split('#')[0]+'#'+el.id;history.replaceState(null,'','#'+el.id);
+  navigator.clipboard&&navigator.clipboard.writeText(u);b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1500)};
+ (el.tagName==='TR'?el.firstElementChild:el).appendChild(b)}
+</script>
+</body>
+</html>
