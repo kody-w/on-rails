@@ -1,0 +1,242 @@
+{
+ "updated": "2026-12-31",
+ "models": [
+  {
+   "model": "Apple's on-device model, macOS 27.2.1 26B131",
+   "device": "Mac mini, Apple M4, 16 GB",
+   "workflows": {
+    "Base64": {
+     "ok": 38,
+     "of": 40,
+     "wrong": 0,
+     "certified": false,
+     "seed": 8,
+     "at": "2026-12-31 13:33:38"
+    },
+    "CaseConvert": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "certified": true,
+     "seed": 8,
+     "at": "2026-12-31 13:34:20"
+    },
+    "CaseConvertThenBase64": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "certified": true,
+     "seed": 8,
+     "at": "2026-12-31 13:35:03"
+    },
+    "EpochConvert": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "certified": true,
+     "seed": 8,
+     "at": "2026-12-31 13:35:39"
+    },
+    "HashText": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "certified": true,
+     "seed": 8,
+     "at": "2026-12-31 13:36:18"
+    },
+    "CaseConvertThenHashText": {
+     "ok": 34,
+     "of": 40,
+     "wrong": 6,
+     "certified": false,
+     "seed": 8,
+     "at": "2026-12-31 13:37:01"
+    },
+    "TextStats": {
+     "ok": 39,
+     "of": 40,
+     "wrong": 0,
+     "certified": false,
+     "seed": 8,
+     "at": "2026-12-31 13:37:39"
+    },
+    "CaseConvertThenTextStats": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "certified": true,
+     "seed": 8,
+     "at": "2026-12-31 13:38:22"
+    },
+    "WebFetch": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "certified": true,
+     "seed": 8,
+     "at": "2026-12-31 13:39:09"
+    },
+    "WebFetchThenBase64": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "certified": true,
+     "seed": 8,
+     "at": "2026-12-31 13:39:55"
+    },
+    "StoryWriterThenStoryCheckThenMarkdownToSlidesThenBookPress": {
+     "ok": 16,
+     "of": 40,
+     "wrong": 21,
+     "certified": false,
+     "seed": 8,
+     "at": "2026-12-31 13:41:08"
+    }
+   },
+   "one_correction": {
+    "Base64": {
+     "right": 32,
+     "asks which part": 4,
+     "wrong": 4,
+     "of": 40
+    },
+    "CaseConvert": {
+     "right": 40,
+     "asks which part": 0,
+     "wrong": 0,
+     "of": 40
+    },
+    "CaseConvertThenHashText": {
+     "right": 38,
+     "asks which part": 0,
+     "wrong": 2,
+     "of": 40
+    },
+    "StoryWriterThenStoryCheckThenMarkdownToSlidesThenBookPress": {
+     "right": 27,
+     "asks which part": 9,
+     "wrong": 4,
+     "of": 40
+    }
+   }
+  },
+  {
+   "model": "Qwen4-35B-A3B-Uncensored, IQ3_XXS",
+   "device": "Mac mini, Apple M4, 16 GB",
+   "workflows": {
+    "Base64": {
+     "ok": 32,
+     "of": 40,
+     "wrong": 0,
+     "silent": 8,
+     "certified": false,
+     "seconds": 8.4,
+     "seed": 8,
+     "at": "2026-12-31 14:21:44"
+    },
+    "CaseConvert": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "silent": 0,
+     "certified": true,
+     "seconds": 0.9,
+     "seed": 8,
+     "at": "2026-12-31 14:22:19"
+    },
+    "CaseConvertThenBase64": {
+     "ok": 39,
+     "of": 40,
+     "wrong": 1,
+     "silent": 0,
+     "certified": false,
+     "seconds": 4.8,
+     "seed": 8,
+     "at": "2026-12-31 14:25:32"
+    },
+    "EpochConvert": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "silent": 0,
+     "certified": true,
+     "seconds": 2.2,
+     "seed": 8,
+     "at": "2026-12-31 14:26:58"
+    },
+    "HashText": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "silent": 0,
+     "certified": true,
+     "seconds": 2.9,
+     "seed": 8,
+     "at": "2026-12-31 14:28:54"
+    },
+    "CaseConvertThenHashText": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "silent": 0,
+     "certified": true,
+     "seconds": 4.1,
+     "seed": 8,
+     "at": "2026-12-31 14:31:39"
+    },
+    "TextStats": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "silent": 0,
+     "certified": true,
+     "seconds": 2.4,
+     "seed": 8,
+     "at": "2026-12-31 14:33:16"
+    },
+    "CaseConvertThenTextStats": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "silent": 0,
+     "certified": true,
+     "seconds": 4.3,
+     "seed": 8,
+     "at": "2026-12-31 14:36:08"
+    },
+    "WebFetch": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "silent": 0,
+     "certified": true,
+     "seconds": 3.4,
+     "seed": 8,
+     "at": "2026-12-31 14:38:24"
+    },
+    "WebFetchThenBase64": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "silent": 0,
+     "certified": true,
+     "seconds": 2.9,
+     "seed": 8,
+     "at": "2026-12-31 14:40:20"
+    },
+    "StoryWriterThenStoryCheckThenMarkdownToSlidesThenBookPress": {
+     "ok": 32,
+     "of": 40,
+     "wrong": 6,
+     "silent": 0,
+     "certified": false,
+     "seconds": 6.3,
+     "seed": 8,
+     "at": "2026-12-31 14:44:32"
+    }
+   },
+   "one_correction": {}
+  }
+ ]
+}

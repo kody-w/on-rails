@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How far to trust it</title>
+<meta name="description" content="Test results of on-device AI models on fixed workflows, by model version and device. Misses included.">
+<style>
+/* One reading column, a lab report. */
+:root {
+  --bg: #fcfcfb; --ink: #0b0b0b; --muted: #52514e; --rule: #e3e1dc; --panel: #f3f2ee;
+  --cp: #1baf7a; --accent: #2a78d6; --line-strong: #9a988f;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1a19; --ink: #f0efec; --muted: #c3c2b7; --rule: #34332f; --panel: #232321;
+    --cp: #199e70; --accent: #3987e5; --line-strong: #6f6d66; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1a1a19; --ink: #f0efec; --muted: #c3c2b7; --rule: #34332f; --panel: #232321;
+  --cp: #199e70; --accent: #3987e5; --line-strong: #6f6d66; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 var(--body); }
+main { max-width: 760px; margin: 0 auto; padding-inline: 20px; padding-block: 40px 96px; }
+.series { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 500 14px/1.4 var(--display); margin: 0 0 28px; }
+header { border-bottom: 2px solid var(--ink); padding-bottom: 28px; margin-bottom: 30px; }
+.kicker { font: 600 13px/1.4 var(--display); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+h1 { font: 700 clamp(44px, 9vw, 76px)/0.98 var(--display); letter-spacing: -0.01em; margin: 0 0 16px; text-wrap: balance; }
+.dek { font-size: 21px; line-height: 1.45; color: var(--muted); margin: 0 0 16px; max-width: 34em; }
+.meta { font: 500 14px/1.4 var(--display); color: var(--muted); margin: 0 0 6px; }
+.subtitle { font: 600 clamp(24px, 4.4vw, 34px)/1.15 var(--display); margin: 0 0 16px; text-wrap: balance; }
+.summary { font-size: 19px; line-height: 1.5; margin: 0 0 26px; }
+h2 { font: 600 28px/1.15 var(--display); margin: 56px 0 12px; text-wrap: balance; }
+h3 { font: 600 19px/1.3 var(--display); margin: 28px 0 6px; letter-spacing: .01em; }
+p, li { max-width: 40em; }
+ul, ol { padding-left: 1.2em; }
+li { margin: 6px 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+b, strong { font-weight: 600; }
+code { font: 0.86em var(--mono); background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+.short { background: var(--panel); border-left: 4px solid var(--accent); padding: 18px 22px 10px; margin: 0 0 8px; }
+.short h2 { margin-top: 0; font-size: 20px; }
+.claim { background: var(--panel); border-left: 4px solid var(--line-strong); padding: 14px 20px; margin: 22px 0; font-size: 16px; }
+figure { margin: 26px 0 30px; }
+figcaption { font: 500 14px/1.45 var(--display); color: var(--muted); margin-top: 8px; letter-spacing: .01em; }
+.tw { overflow-x: auto; margin: 18px 0 26px; }
+table { border-collapse: collapse; width: 100%; font: 15px/1.4 var(--display); }
+th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1.5px solid var(--ink); padding: 8px 10px 6px 0; vertical-align: bottom; }
+td { border-bottom: 1px solid var(--rule); padding: 7px 10px 7px 0; vertical-align: top; }
+blockquote { margin: 18px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--accent); font-style: italic; }
+code.seal { display: inline-block; max-width: 100%; overflow-wrap: anywhere; word-break: break-all; margin: 4px 0; }
+.refs { font-size: 15px; line-height: 1.5; }
+footer { margin-top: 64px; border-top: 1px solid var(--rule); padding-top: 18px; font: 14px/1.5 var(--display); color: var(--muted); }
+.stage { position: relative; width: 100%; aspect-ratio: 16/7; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); overflow: hidden; }
+.stage[data-scene="mcp"] { aspect-ratio: 16/8; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage .lbl { position: absolute; transform: translate(-50%, -50%); font: 600 13px/1.2 var(--display); color: var(--muted); white-space: nowrap; pointer-events: none; letter-spacing: .01em; }
+.stage .lbl.start { transform: translate(0, -50%); }
+.stage .fallback { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; padding: 16px 22px; text-align: center; color: var(--muted); font: 15px/1.5 var(--display); }
+.stage.live .fallback { display: none; }
+@media (max-width: 640px) {
+  .stage { aspect-ratio: 16/9; }
+  .stage[data-scene="mcp"] { aspect-ratio: 3/5; }
+  .stage .lbl { font-size: 12px; }
+}
+@media (max-width: 520px) { body { font-size: 17px; } .dek { font-size: 19px; } .summary { font-size: 18px; } }
+@media print { .series { display: none; } .stage canvas, .stage .lbl { display: none; } .stage.live .fallback { display: flex; } figure, .claim { break-inside: avoid; } }
+</style>
+<style>code{overflow-wrap:anywhere}td,th{overflow-wrap:anywhere}details{margin:14px 0 20px;background:var(--panel);border-radius:6px;padding:10px 18px}details p,details li{font-size:16px}summary{font:600 15px/1.4 var(--display);cursor:pointer;color:var(--muted)}ol.alien li{margin:12px 0}.tag{font:600 12px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px;border:1px solid var(--line-strong);color:var(--muted);margin-left:6px;white-space:nowrap}.tag.shown{border-color:var(--cp);color:var(--cp)}</style>
+<style id="anchor-links">
+[id]:target{background:#fff4d6;scroll-margin-top:16px}
+h2,h3,tr,li{scroll-margin-top:16px}
+.alink{opacity:0;margin-left:.4em;text-decoration:none;font-size:.8em;color:#9a6a2f;cursor:pointer;border:0;background:none}
+h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opacity:1}
+.alink.ok::after{content:" link copied";font-size:.75em}
+</style>
+<style>small{color:var(--muted)}.often b{text-decoration:underline;text-decoration-thickness:2px}.certified b{color:var(--cp)}</style>
+</head>
+<body>
+<main>
+<nav class="series" aria-label="Series"><a href="paper.html">The paper: On Rails</a><a href="trust.json">The numbers as data</a><a href="https://github.com/kody-w/on-rails">Source</a></nav>
+<header>
+  <p class="kicker">On Rails · trust table</p>
+  <h1>How far to trust it</h1>
+  <p class="dek">Models that run on your own device differ, and the same one can act differently on other hardware. So each is tested on the same workflows, and the misses stay in the table.</p>
+  <p class="meta">Last test: 2026-12-31.</p>
+</header>
+<h2 id="workflows">Filling in the card</h2>
+<p>The model reads one request and fills in the details of a known workflow. A card counts only when every detail is exactly right. Every model gets the same 40 requests for each workflow.</p>
+<div class="tw"><table>
+<tr><th>Workflow</th><th>Apple&#x27;s on-device model, macOS 27.2.1 26B131<br><small>Mac mini, Apple M4, 16 GB</small></th><th>Qwen4-35B-A3B-Uncensored, IQ3_XXS<br><small>Mac mini, Apple M4, 16 GB</small></th></tr>
+<tr><td>Base64, both ways</td><td class="check"><b>38 of 40</b><br>check closely</td><td class="check"><b>32 of 40</b><br>check closely<br><small>8 without an answer</small></td></tr>
+<tr><td>Change the case of a text</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
+<tr><td>Change the case, then Base64</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="check"><b>39 of 40</b><br>check closely<br><small>1 with a wrong detail</small></td></tr>
+<tr><td>Computer time to date</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
+<tr><td>Fingerprint of a text</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
+<tr><td>Change the case, then fingerprint</td><td class="check"><b>34 of 40</b><br>check closely<br><small>6 with a wrong detail</small></td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
+<tr><td>Count a text</td><td class="check"><b>39 of 40</b><br>check closely</td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
+<tr><td>Change the case, then count</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
+<tr><td>Read a web page</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
+<tr><td>Read a web page, then Base64</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
+<tr><td>Bedtime book, six details</td><td class="often"><b>16 of 40</b><br>often wrong<br><small>21 with a wrong detail</small></td><td class="check"><b>32 of 40</b><br>check closely<br><small>6 with a wrong detail</small></td></tr>
+<tr><td>Certified</td><td><b>7 of 11</b></td><td><b>8 of 11</b></td></tr>
+<tr><td>Typical time for one form</td><td>not kept</td><td>3.4 seconds</td></tr>
+</table></div>
+<ul>
+  <li><b>Without an answer:</b> the model thought until its room ran out, or took over two minutes. The person is then asked for the details.</li>
+  <li><b>Certified:</b> right so often that the low end of the 95% range is 90% or more. With 40 requests, one miss is enough to lose it.</li>
+  <li><b>Check closely:</b> at least 80% right, but not certified.</li>
+  <li><b>Often wrong:</b> below 80%.</li>
+</ul>
+<p>None of these words means that you can skip looking. In this design a person checks every card before anything runs.</p>
+<h2 id="correction">After one correction</h2>
+<p>A wrong detail was put on the card, and a script said what was wrong, once. This is how often the card was then exactly right.</p>
+<div class="tw"><table>
+<tr><th>Workflow</th><th>Apple&#x27;s on-device model, macOS 27.2.1 26B131<br><small>Mac mini, Apple M4, 16 GB</small></th><th>Qwen4-35B-A3B-Uncensored, IQ3_XXS<br><small>Mac mini, Apple M4, 16 GB</small></th></tr>
+<tr><td>Base64, both ways</td><td>32 of 40</td><td>not tested yet</td></tr>
+<tr><td>Change the case of a text</td><td>40 of 40</td><td>not tested yet</td></tr>
+<tr><td>Change the case, then fingerprint</td><td>38 of 40</td><td>not tested yet</td></tr>
+<tr><td>Bedtime book, six details</td><td>27 of 40</td><td>not tested yet</td></tr>
+</table></div>
+<h2 id="limits">What this table can't tell you</h2>
+<ul>
+  <li>A column is about one model version on one kind of device. On yours it can be different.</li>
+  <li>The requests were written by an AI, not collected from real people.</li>
+  <li>Apple's model was used while these workflows were improved, and the other models were not. That can favor Apple's.</li>
+  <li>Most workflows here are small. Only the bedtime book is something a person would want for itself.</li>
+</ul>
+<footer><p>Part of <a href="paper.html">On Rails</a>, RAPP paper part 7 · © 2026 RapterBox LLC</p></footer>
+</main>
+</body>
+</html>
