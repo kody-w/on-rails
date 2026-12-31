@@ -306,6 +306,16 @@
      "seconds": 29.3,
      "seed": 8,
      "at": "2026-12-31 16:11:13"
+    },
+    "HashText": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "silent": 0,
+     "certified": true,
+     "seconds": 16.2,
+     "seed": 8,
+     "at": "2026-12-31 16:22:01"
     }
    },
    "one_correction": {}
