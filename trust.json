@@ -236,7 +236,32 @@
      "at": "2026-12-31 14:44:32"
     }
    },
-   "one_correction": {}
+   "one_correction": {
+    "Base64": {
+     "right": 36,
+     "asks which part": 1,
+     "wrong": 3,
+     "of": 40
+    },
+    "CaseConvert": {
+     "right": 40,
+     "asks which part": 0,
+     "wrong": 0,
+     "of": 40
+    },
+    "CaseConvertThenHashText": {
+     "right": 39,
+     "asks which part": 0,
+     "wrong": 1,
+     "of": 40
+    },
+    "StoryWriterThenStoryCheckThenMarkdownToSlidesThenBookPress": {
+     "right": 39,
+     "asks which part": 0,
+     "wrong": 1,
+     "of": 40
+    }
+   }
   }
  ]
 }
