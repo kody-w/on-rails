@@ -117,7 +117,7 @@ h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opa
     <li id="short-again"><b>Every new try brings something new.</b> The person's words, or what a step said when it stopped, drive the next try.</li>
     <li id="short-strikes"><b>Two strikes and the model steps aside.</b> The person fills in plain fields, and the same steps run. The worst case is an ordinary form.</li>
     <li id="short-trust"><b>It says how far to trust it.</b> Every workflow shows its own counts, misses included.</li>
-    <li id="short-proof"><b>Certified, not assumed.</b> A workflow is certified for one exact model version, with wordings that were never used to improve it.</li>
+    <li id="short-proof"><b>Certified, not assumed.</b> A workflow is certified for one exact model version on one kind of device, with wordings that were never used to improve it.</li>
     <li id="short-numbers"><b>Measured, with a clear edge.</b> In ten small compiled workflows, Apple's on-device model filled in 391 of 400 forms exactly right. In the first real scenario, with six details in free wording, it got only 16 of 40. That is why the review and the two strikes are part of the design and not an extra.</li>
   </ul>
 </section>
@@ -194,10 +194,10 @@ h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opa
   <li id="loop-certify"><b>Certify</b> with wordings that were never used for mending. If anything is learned from that set, it is used up, and new wordings are written.</li>
   <li id="loop-use"><b>Use.</b> Each person's corrections stay on their device and come first among the examples there.</li>
 </ol>
-<p>A workflow is certified when the low end of the 95% range [10] is 90% or more, which takes at least 35 right out of 35. A certificate counts for one workflow, exactly as it is, on one model version. Certified means good enough to fill in the card. It never means good enough to skip it.</p>
+<p>A workflow is certified when the low end of the 95% range [10] is 90% or more, which takes at least 35 right out of 35. A certificate counts for one workflow, exactly as it is, on one model version and one kind of device. Certified means good enough to fill in the card. It never means good enough to skip it.</p>
 
 <h2 id="practice">5&nbsp;·&nbsp;Reduction to practice</h2>
-<p>Everything below ran on the author's Mac at the end of December 2026 with Apple's on-device model (macOS 27.2.1) and simple tools. The recordings were made by Claude Opus 5.6.</p>
+<p>Everything below ran on the author's Mac (M4, 16 GB) at the end of December 2026 with Apple's on-device model (macOS 27.2.1) and simple tools. The recordings were made by Claude Opus 5.6.</p>
 
 <h3 id="r-certified">5.1 · Compiled workflows</h3>
 <p>Each row is 40 requests with new values, in wordings that were not used for mending. A form counts only when every blank is exactly right.</p>
@@ -283,11 +283,12 @@ h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opa
 <tr><td>3. Own words</td><td>also word small free parts, shown on the card</td><td>people nearly always leave them as they are</td></tr>
 <tr><td>4. New lines</td><td>also draft a new chain of known steps</td><td>its drafts hold up beside recorded ones</td></tr>
 </table></div>
+<p id="yardstick"><b>The same tests are a yardstick.</b> When a new on-device model comes out, or a new kind of device, they run again with new values and the same pass mark. Laid side by side, the scores show how far these models have come. More important, they tell a person what to expect on the device in their hand, because models and hardware differ from one device to the next. A certificate therefore names the model version and the device. A score from other hardware is shown as that, and the workflow counts as not tested here until it has been. So far there is one row: a Mac mini with an M4 and 16 GB.</p>
 <p>At every step the person reviews. A better model means fewer questions and fewer corrections, in the same product. It should also be honest about where it stands: the page tells people that a small model is listening and that it gets things wrong sometimes. A companion that says so, and asks, is easier to trust than one that is sure.</p>
 
 <h2 id="limits">7&nbsp;·&nbsp;Limitations</h2>
 <ul>
-  <li id="l-one"><b>One Mac, one day, simple tools.</b> No phone was tested. Most workflows here are small, and only one is a scenario a person would want for itself.</li>
+  <li id="l-one"><b>One Mac, one day, simple tools.</b> No phone and no other Mac was tested, and scores there can differ. Most workflows here are small, and only one is a scenario a person would want for itself.</li>
   <li id="l-known"><b>Only known work.</b> A new kind of job still needs an advanced model once.</li>
   <li id="l-author"><b>The same AI made the recordings, the wordings and the tests.</b> Certificate wordings were kept apart, but they are not from real users.</li>
   <li id="l-person"><b>The person was simulated.</b> The correction test uses a script. Whether people keep reading a card that is nearly always right was not measured.</li>

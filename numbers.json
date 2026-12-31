@@ -1,5 +1,5 @@
 {
- "model": "Apple on-device model, macOS 27.2.1 (26B131)",
+ "model": "Apple on-device model, macOS 27.2.1 (26B131), on a Mac with M4 and 16 GB",
  "compiled_workflows": {
   "Base64": {
    "ok": 38,
