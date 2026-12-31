@@ -95,21 +95,22 @@ h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opa
 </header>
 <h2 id="workflows">Filling in the card</h2>
 <p>The model reads one request and fills in the details of a known workflow. A card counts only when every detail is exactly right. Every model gets the same 40 requests for each workflow.</p>
+<p><b>Still being tested:</b> qwen3:4b on Mac mini, Apple M4, 16 GB has finished 4 of 11 workflows. The rest will be added, whatever the results.</p>
 <div class="tw"><table>
-<tr><th>Workflow</th><th>Apple&#x27;s on-device model, macOS 27.2.1 26B131<br><small>Mac mini, Apple M4, 16 GB</small></th><th>Qwen4-35B-A3B-Uncensored, IQ3_XXS<br><small>Mac mini, Apple M4, 16 GB</small></th></tr>
-<tr><td>Base64, both ways</td><td class="check"><b>38 of 40</b><br>check closely</td><td class="check"><b>32 of 40</b><br>check closely<br><small>8 without an answer</small></td></tr>
-<tr><td>Change the case of a text</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
-<tr><td>Change the case, then Base64</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="check"><b>39 of 40</b><br>check closely<br><small>1 with a wrong detail</small></td></tr>
-<tr><td>Computer time to date</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
-<tr><td>Fingerprint of a text</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
-<tr><td>Change the case, then fingerprint</td><td class="check"><b>34 of 40</b><br>check closely<br><small>6 with a wrong detail</small></td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
-<tr><td>Count a text</td><td class="check"><b>39 of 40</b><br>check closely</td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
-<tr><td>Change the case, then count</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
-<tr><td>Read a web page</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
-<tr><td>Read a web page, then Base64</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
-<tr><td>Bedtime book, six details</td><td class="often"><b>16 of 40</b><br>often wrong<br><small>21 with a wrong detail</small></td><td class="check"><b>32 of 40</b><br>check closely<br><small>6 with a wrong detail</small></td></tr>
-<tr><td>Certified</td><td><b>7 of 11</b></td><td><b>8 of 11</b></td></tr>
-<tr><td>Typical time for one form</td><td>not kept</td><td>3.4 seconds</td></tr>
+<tr><th>Workflow</th><th>Apple&#x27;s on-device model, macOS 27.2.1 26B131<br><small>Mac mini, Apple M4, 16 GB</small></th><th>Qwen4-35B-A3B-Uncensored, IQ3_XXS<br><small>Mac mini, Apple M4, 16 GB</small></th><th>qwen3:4b<br><small>Mac mini, Apple M4, 16 GB</small></th></tr>
+<tr><td>Base64, both ways</td><td class="check"><b>38 of 40</b><br>check closely</td><td class="check"><b>32 of 40</b><br>check closely<br><small>8 without an answer</small></td><td class="check"><b>38 of 40</b><br>check closely<br><small>2 without an answer</small></td></tr>
+<tr><td>Change the case of a text</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="often"><b>30 of 40</b><br>often wrong<br><small>10 without an answer</small></td></tr>
+<tr><td>Change the case, then Base64</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="check"><b>39 of 40</b><br>check closely<br><small>1 with a wrong detail</small></td><td class="check"><b>36 of 40</b><br>check closely<br><small>4 without an answer</small></td></tr>
+<tr><td>Computer time to date</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="check"><b>39 of 40</b><br>check closely<br><small>1 without an answer</small></td></tr>
+<tr><td>Fingerprint of a text</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td><td>not tested yet</td></tr>
+<tr><td>Change the case, then fingerprint</td><td class="check"><b>34 of 40</b><br>check closely<br><small>6 with a wrong detail</small></td><td class="certified"><b>40 of 40</b><br>certified</td><td>not tested yet</td></tr>
+<tr><td>Count a text</td><td class="check"><b>39 of 40</b><br>check closely</td><td class="certified"><b>40 of 40</b><br>certified</td><td>not tested yet</td></tr>
+<tr><td>Change the case, then count</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td><td>not tested yet</td></tr>
+<tr><td>Read a web page</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td><td>not tested yet</td></tr>
+<tr><td>Read a web page, then Base64</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td><td>not tested yet</td></tr>
+<tr><td>Bedtime book, six details</td><td class="often"><b>16 of 40</b><br>often wrong<br><small>21 with a wrong detail</small></td><td class="check"><b>32 of 40</b><br>check closely<br><small>6 with a wrong detail</small></td><td>not tested yet</td></tr>
+<tr><td>Certified</td><td><b>7 of 11</b></td><td><b>8 of 11</b></td><td><b>0 of 4</b></td></tr>
+<tr><td>Typical time for one form</td><td>not kept</td><td>3.4 seconds</td><td>29.3 seconds</td></tr>
 </table></div>
 <ul>
   <li><b>Without an answer:</b> the model thought until its room ran out, or took over two minutes. The person is then asked for the details.</li>
@@ -121,11 +122,11 @@ h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opa
 <h2 id="correction">After one correction</h2>
 <p>A wrong detail was put on the card, and a script said what was wrong, once. This is how often the card was then exactly right.</p>
 <div class="tw"><table>
-<tr><th>Workflow</th><th>Apple&#x27;s on-device model, macOS 27.2.1 26B131<br><small>Mac mini, Apple M4, 16 GB</small></th><th>Qwen4-35B-A3B-Uncensored, IQ3_XXS<br><small>Mac mini, Apple M4, 16 GB</small></th></tr>
-<tr><td>Base64, both ways</td><td>32 of 40</td><td>36 of 40</td></tr>
-<tr><td>Change the case of a text</td><td>40 of 40</td><td>40 of 40</td></tr>
-<tr><td>Change the case, then fingerprint</td><td>38 of 40</td><td>39 of 40</td></tr>
-<tr><td>Bedtime book, six details</td><td>27 of 40</td><td>39 of 40</td></tr>
+<tr><th>Workflow</th><th>Apple&#x27;s on-device model, macOS 27.2.1 26B131<br><small>Mac mini, Apple M4, 16 GB</small></th><th>Qwen4-35B-A3B-Uncensored, IQ3_XXS<br><small>Mac mini, Apple M4, 16 GB</small></th><th>qwen3:4b<br><small>Mac mini, Apple M4, 16 GB</small></th></tr>
+<tr><td>Base64, both ways</td><td>32 of 40</td><td>36 of 40</td><td>not tested yet</td></tr>
+<tr><td>Change the case of a text</td><td>40 of 40</td><td>40 of 40</td><td>not tested yet</td></tr>
+<tr><td>Change the case, then fingerprint</td><td>38 of 40</td><td>39 of 40</td><td>not tested yet</td></tr>
+<tr><td>Bedtime book, six details</td><td>27 of 40</td><td>39 of 40</td><td>not tested yet</td></tr>
 </table></div>
 <h2 id="limits">What this table can't tell you</h2>
 <ul>
@@ -133,6 +134,7 @@ h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opa
   <li>The requests were written by an AI, not collected from real people.</li>
   <li>Apple's model was used while these workflows were improved, and the other models were not. That can favor Apple's.</li>
   <li>Most workflows here are small. Only the bedtime book is something a person would want for itself.</li>
+  <li>While qwen3:4b was tested, something on the test computer stopped its server every ten minutes. The question was then asked again, and it was not counted as a miss. It makes the time for one form longer.</li>
 </ul>
 <footer><p>Part of <a href="paper.html">On Rails</a>, RAPP paper part 7 · © 2026 RapterBox LLC</p></footer>
 </main>

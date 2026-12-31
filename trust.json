@@ -262,6 +262,53 @@
      "of": 40
     }
    }
+  },
+  {
+   "model": "qwen3:4b",
+   "device": "Mac mini, Apple M4, 16 GB",
+   "workflows": {
+    "Base64": {
+     "ok": 38,
+     "of": 40,
+     "wrong": 0,
+     "silent": 2,
+     "certified": false,
+     "seconds": 23.3,
+     "seed": 8,
+     "at": "2026-12-31 15:15:12"
+    },
+    "CaseConvert": {
+     "ok": 30,
+     "of": 40,
+     "wrong": 0,
+     "silent": 10,
+     "certified": false,
+     "seconds": 30.9,
+     "seed": 8,
+     "at": "2026-12-31 15:35:49"
+    },
+    "CaseConvertThenBase64": {
+     "ok": 36,
+     "of": 40,
+     "wrong": 0,
+     "silent": 4,
+     "certified": false,
+     "seconds": 23.8,
+     "seed": 8,
+     "at": "2026-12-31 15:51:41"
+    },
+    "EpochConvert": {
+     "ok": 39,
+     "of": 40,
+     "wrong": 0,
+     "silent": 1,
+     "certified": false,
+     "seconds": 29.3,
+     "seed": 8,
+     "at": "2026-12-31 16:11:13"
+    }
+   },
+   "one_correction": {}
   }
  ]
 }
