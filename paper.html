@@ -264,12 +264,32 @@ h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opa
 <blockquote>Could you make a goodnight book for my niece Romy? She's nervous about the big slide, and her knitted fox Juniper should be in it.</blockquote>
 <p>From that made-up request the model found the child and the worry. The desk asked four plain questions. One card, one yes, and the book was there. Then: "It should be the beach, not the lake." Only the place changed on the next card, and a second book was made beside the first.</p>
 <p>That run went well. The test did not. With wordings that had never been used for tuning, 16 of 40 cards were exactly right, and 21 had a wrong detail on them. The model filled in what helps when nobody had said it, and when a sentence began with the companion, it took the companion for the child. In the last round of mending, the same workflow had reached 23 of 24. So the tuning score said little about new wordings, and the book is not certified.</p>
-<p>What follows for the design is simple. Six details in one free sentence are too much for this model today. Asking for them one at a time from the start, and reading from free text only what is certain, is the next version. Until then the person's look at the card is what keeps a wrong name out of a child's book.</p>
+<p>What followed for the design was simple. Six details in one free sentence were too much for this model, so the next version asks for them one at a time. Section 5.6 has the result.</p>
 
-<h3 id="r-wrong">5.6 · What did not work</h3>
+<h3 id="r-piece">5.6 · One small question at a time</h3>
+<p>Sections 5.1 to 5.5 tested the first version, where the model got one form with every blank. In the next version it gets one small question, code checks the answer and puts it on the card, and then comes the next question. A detail that depends on an earlier step is asked for alone, from that step's result. The person sees no difference: one request, one card.</p>
+<p>The first try made Apple's model worse. On the same requests as before, the ten small workflows fell from 391 to 345 of 400, and the book from 16 to 13 of 40. With a single example beside a single question, the model gave the example back, and it often called a detail missing that stood right there. Four changes mended that:</p>
+<ol>
+  <li id="p-code"><b>Code answers what it can see.</b> A choice that the request names plainly needs no model.</li>
+  <li id="p-cross"><b>Found details are crossed out before a second look:</b> "My kid [child] loves [place]. Could Papa give a book".</li>
+  <li id="p-turn"><b>The question is turned around.</b> Code points at a name that is left over and asks what it is.</li>
+  <li id="p-empty"><b>When the answers don't agree, the blank stays empty,</b> and the person is asked.</li>
+</ol>
+<p>The old requests were used up by then. A separate AI agent wrote new ones, which were not read until the test was over. Both versions and both models got the same.</p>
+<div class="tw"><table>
+<tr><th></th><th>Apple, one form</th><th>Apple, one at a time</th><th>Qwen4 35B, one form</th><th>Qwen4 35B, one at a time</th></tr>
+<tr><td>Ten small workflows</td><td>394 of 400</td><td>400 of 400</td><td>378 of 400</td><td>400 of 400</td></tr>
+<tr><td>Bedtime book</td><td>27 of 40</td><td>28 of 40</td><td>40 of 40</td><td>40 of 40</td></tr>
+<tr><td>Books with a wrong detail</td><td>12</td><td>9</td><td>0</td><td>0</td></tr>
+<tr><td>Certified, of 11</td><td>8</td><td>10</td><td>8</td><td>11</td></tr>
+<tr><td>Time for one book card</td><td>1.3 seconds</td><td>3.9 seconds</td><td>4.0 seconds</td><td>14.7 seconds</td></tr>
+</table></div>
+<p>Every small workflow is now certified on both models. Part of that is code doing more of the work, not the model doing better. The book did not improve by more than chance can explain: on Apple's model it is still not certified, and nine of 40 cards had a wrong detail. The new requests were also easier for the old version than the first set, 27 against 16, so scores from different sets can't be compared. The person's look at the card is still what keeps a wrong name out of a child's book.</p>
+
+<h3 id="r-wrong">5.7 · What did not work</h3>
 <ul>
   <li id="w-finished"><b>Asking the model whether it is finished.</b> For 43 requests with one job, two versions of that question were right 23 and 6 times. Leaving it to the tool choice was right 36 times. What helped was code: a second tool is offered only when the request has a word for it.</li>
-  <li id="w-twice"><b>Asking the model once more about an empty blank.</b> It found something nobody had said. With that extra question the book got 28 of 40 in its certificate test, with ten wrong values on cards. It was removed.</li>
+  <li id="w-twice"><b>Asking the model once more about an empty blank.</b> It found something nobody had said. With that extra question the book got 28 of 40 in its certificate test, with ten wrong values on cards. It was removed. A second look came back in 5.6, with the found details crossed out.</li>
   <li id="w-forms"><b>Forms alone.</b> Without recorded examples they barely helped the small model: 60% against 59%.</li>
   <li id="w-tuned"><b>Trusting a tuning score.</b> The bedtime book went from 23 of 24 in tuning to 16 of 40 in the test with new wordings.</li>
   <li id="w-free"><b>Trusting a first score.</b> The benchmark counted a needless question as a right ending. It was made stricter before the second run.</li>
@@ -294,7 +314,7 @@ h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opa
   <li id="l-author"><b>The same AI made the recordings, the wordings and the tests.</b> Certificate wordings were kept apart, but they are not from real users.</li>
   <li id="l-person"><b>The person was simulated.</b> The correction test uses a script. Whether people keep reading a card that is nearly always right was not measured.</li>
   <li id="l-trust"><b>The trust score is new.</b> Its rules are tested, but no real use has filled it yet. That people grow attached to a tool that shows its mistakes is the hope behind this design, not something measured here.</li>
-  <li id="l-compare"><b>The scores in 5.1, 5.2 and 5.4 come from different question sets.</b> They show the direction, not an exact gain.</li>
+  <li id="l-compare"><b>The scores in 5.1, 5.2, 5.4 and 5.6 come from different question sets.</b> They show the direction, not an exact gain.</li>
   <li id="l-first"><b>Mending looked at misses.</b> The checks in 5.2 were written after reading the first run. The second run has new values but the same sentence patterns.</li>
   <li id="l-code"><b>The implementation is not public yet.</b> This page is the description and the results.</li>
 </ul>

@@ -6,116 +6,138 @@
    "device": "Mac mini, Apple M4, 16 GB",
    "workflows": {
     "Base64": {
-     "ok": 38,
+     "ok": 40,
      "of": 40,
      "wrong": 0,
-     "certified": false,
-     "seed": 8,
-     "at": "2026-12-31 13:33:38"
+     "silent": 2,
+     "certified": true,
+     "seconds": 1.2,
+     "seed": 9,
+     "at": "2026-12-31 18:12:06"
     },
     "CaseConvert": {
      "ok": 40,
      "of": 40,
      "wrong": 0,
+     "silent": 0,
      "certified": true,
-     "seed": 8,
-     "at": "2026-12-31 13:34:20"
+     "seconds": 0.6,
+     "seed": 9,
+     "at": "2026-12-31 18:12:32"
     },
     "CaseConvertThenBase64": {
      "ok": 40,
      "of": 40,
      "wrong": 0,
+     "silent": 0,
      "certified": true,
-     "seed": 8,
-     "at": "2026-12-31 13:35:03"
+     "seconds": 0.9,
+     "seed": 9,
+     "at": "2026-12-31 18:13:06"
     },
     "EpochConvert": {
      "ok": 40,
      "of": 40,
      "wrong": 0,
+     "silent": 0,
      "certified": true,
-     "seed": 8,
-     "at": "2026-12-31 13:35:39"
+     "seconds": 0.5,
+     "seed": 9,
+     "at": "2026-12-31 18:13:28"
     },
     "HashText": {
      "ok": 40,
      "of": 40,
      "wrong": 0,
+     "silent": 0,
      "certified": true,
-     "seed": 8,
-     "at": "2026-12-31 13:36:18"
+     "seconds": 0.5,
+     "seed": 9,
+     "at": "2026-12-31 18:13:47"
     },
     "CaseConvertThenHashText": {
-     "ok": 34,
-     "of": 40,
-     "wrong": 6,
-     "certified": false,
-     "seed": 8,
-     "at": "2026-12-31 13:37:01"
-    },
-    "TextStats": {
-     "ok": 39,
+     "ok": 40,
      "of": 40,
      "wrong": 0,
-     "certified": false,
-     "seed": 8,
-     "at": "2026-12-31 13:37:39"
+     "silent": 1,
+     "certified": true,
+     "seconds": 0.8,
+     "seed": 9,
+     "at": "2026-12-31 18:14:17"
+    },
+    "TextStats": {
+     "ok": 40,
+     "of": 40,
+     "wrong": 0,
+     "silent": 0,
+     "certified": true,
+     "seconds": 0.5,
+     "seed": 9,
+     "at": "2026-12-31 18:14:35"
     },
     "CaseConvertThenTextStats": {
      "ok": 40,
      "of": 40,
      "wrong": 0,
+     "silent": 0,
      "certified": true,
-     "seed": 8,
-     "at": "2026-12-31 13:38:22"
+     "seconds": 0.6,
+     "seed": 9,
+     "at": "2026-12-31 18:14:57"
     },
     "WebFetch": {
      "ok": 40,
      "of": 40,
      "wrong": 0,
+     "silent": 0,
      "certified": true,
-     "seed": 8,
-     "at": "2026-12-31 13:39:09"
+     "seconds": 1.1,
+     "seed": 9,
+     "at": "2026-12-31 18:15:39"
     },
     "WebFetchThenBase64": {
      "ok": 40,
      "of": 40,
      "wrong": 0,
+     "silent": 0,
      "certified": true,
-     "seed": 8,
-     "at": "2026-12-31 13:39:55"
+     "seconds": 0.9,
+     "seed": 9,
+     "at": "2026-12-31 18:16:17"
     },
     "StoryWriterThenStoryCheckThenMarkdownToSlidesThenBookPress": {
-     "ok": 16,
+     "ok": 28,
      "of": 40,
-     "wrong": 21,
+     "wrong": 9,
+     "silent": 0,
      "certified": false,
-     "seed": 8,
-     "at": "2026-12-31 13:41:08"
+     "seconds": 3.9,
+     "seed": 9,
+     "at": "2026-12-31 18:11:15"
     }
    },
    "one_correction": {
     "Base64": {
-     "right": 32,
-     "asks which part": 4,
-     "wrong": 4,
-     "of": 40
-    },
-    "CaseConvert": {
-     "right": 40,
-     "asks which part": 0,
+     "right": 34,
+     "asks which part": 6,
      "wrong": 0,
      "of": 40
     },
+    "CaseConvert": {
+     "right": 30,
+     "asks which part": 9,
+     "wrong": 1,
+     "of": 40
+    },
     "CaseConvertThenHashText": {
-     "right": 38,
+     "right": 39,
      "asks which part": 0,
-     "wrong": 2,
+     "wrong": 1,
      "of": 40
     },
     "StoryWriterThenStoryCheckThenMarkdownToSlidesThenBookPress": {
-     "right": 27,
-     "asks which part": 9,
+     "right": 34,
+     "asks which part": 2,
      "wrong": 4,
      "of": 40
     }
@@ -126,14 +148,14 @@
    "device": "Mac mini, Apple M4, 16 GB",
    "workflows": {
     "Base64": {
-     "ok": 32,
+     "ok": 40,
      "of": 40,
      "wrong": 0,
-     "silent": 8,
-     "certified": false,
-     "seconds": 8.4,
-     "seed": 8,
-     "at": "2026-12-31 14:21:44"
+     "silent": 6,
+     "certified": true,
+     "seconds": 12.0,
+     "seed": 9,
+     "at": "2026-12-31 18:26:30"
     },
     "CaseConvert": {
      "ok": 40,
@@ -141,19 +163,19 @@
      "wrong": 0,
      "silent": 0,
      "certified": true,
-     "seconds": 0.9,
-     "seed": 8,
-     "at": "2026-12-31 14:22:19"
+     "seconds": 2.2,
+     "seed": 9,
+     "at": "2026-12-31 18:28:00"
     },
     "CaseConvertThenBase64": {
-     "ok": 39,
+     "ok": 40,
      "of": 40,
-     "wrong": 1,
-     "silent": 0,
-     "certified": false,
-     "seconds": 4.8,
-     "seed": 8,
-     "at": "2026-12-31 14:25:32"
+     "wrong": 0,
+     "silent": 1,
+     "certified": true,
+     "seconds": 7.3,
+     "seed": 9,
+     "at": "2026-12-31 18:32:52"
     },
     "EpochConvert": {
      "ok": 40,
@@ -162,8 +184,8 @@
      "silent": 0,
      "certified": true,
      "seconds": 2.2,
-     "seed": 8,
-     "at": "2026-12-31 14:26:58"
+     "seed": 9,
+     "at": "2026-12-31 18:34:20"
     },
     "HashText": {
      "ok": 40,
@@ -171,9 +193,9 @@
      "wrong": 0,
      "silent": 0,
      "certified": true,
-     "seconds": 2.9,
-     "seed": 8,
-     "at": "2026-12-31 14:28:54"
+     "seconds": 3.1,
+     "seed": 9,
+     "at": "2026-12-31 18:36:22"
     },
     "CaseConvertThenHashText": {
      "ok": 40,
@@ -181,9 +203,9 @@
      "wrong": 0,
      "silent": 0,
      "certified": true,
-     "seconds": 4.1,
-     "seed": 8,
-     "at": "2026-12-31 14:31:39"
+     "seconds": 5.1,
+     "seed": 9,
+     "at": "2026-12-31 18:39:47"
     },
     "TextStats": {
      "ok": 40,
@@ -191,9 +213,9 @@
      "wrong": 0,
      "silent": 0,
      "certified": true,
-     "seconds": 2.4,
-     "seed": 8,
-     "at": "2026-12-31 14:33:16"
+     "seconds": 2.8,
+     "seed": 9,
+     "at": "2026-12-31 18:41:38"
     },
     "CaseConvertThenTextStats": {
      "ok": 40,
@@ -201,9 +223,9 @@
      "wrong": 0,
      "silent": 0,
      "certified": true,
-     "seconds": 4.3,
-     "seed": 8,
-     "at": "2026-12-31 14:36:08"
+     "seconds": 3.5,
+     "seed": 9,
+     "at": "2026-12-31 18:43:57"
     },
     "WebFetch": {
      "ok": 40,
@@ -211,9 +233,9 @@
      "wrong": 0,
      "silent": 0,
      "certified": true,
-     "seconds": 3.4,
-     "seed": 8,
-     "at": "2026-12-31 14:38:24"
+     "seconds": 5.4,
+     "seed": 9,
+     "at": "2026-12-31 18:47:31"
     },
     "WebFetchThenBase64": {
      "ok": 40,
@@ -221,44 +243,44 @@
      "wrong": 0,
      "silent": 0,
      "certified": true,
-     "seconds": 2.9,
-     "seed": 8,
-     "at": "2026-12-31 14:40:20"
+     "seconds": 4.0,
+     "seed": 9,
+     "at": "2026-12-31 18:50:09"
     },
     "StoryWriterThenStoryCheckThenMarkdownToSlidesThenBookPress": {
-     "ok": 32,
+     "ok": 40,
      "of": 40,
-     "wrong": 6,
+     "wrong": 0,
      "silent": 0,
-     "certified": false,
-     "seconds": 6.3,
-     "seed": 8,
-     "at": "2026-12-31 14:44:32"
+     "certified": true,
+     "seconds": 14.7,
+     "seed": 9,
+     "at": "2026-12-31 18:18:26"
     }
    },
    "one_correction": {
     "Base64": {
-     "right": 36,
-     "asks which part": 1,
-     "wrong": 3,
-     "of": 40
-    },
-    "CaseConvert": {
-     "right": 40,
-     "asks which part": 0,
+     "right": 38,
+     "asks which part": 2,
      "wrong": 0,
      "of": 40
     },
+    "CaseConvert": {
+     "right": 33,
+     "asks which part": 5,
+     "wrong": 2,
+     "of": 40
+    },
     "CaseConvertThenHashText": {
-     "right": 39,
-     "asks which part": 0,
-     "wrong": 1,
+     "right": 37,
+     "asks which part": 3,
+     "wrong": 0,
      "of": 40
     },
     "StoryWriterThenStoryCheckThenMarkdownToSlidesThenBookPress": {
-     "right": 39,
-     "asks which part": 0,
-     "wrong": 1,
+     "right": 37,
+     "asks which part": 1,
+     "wrong": 2,
      "of": 40
     }
    }

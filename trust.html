@@ -94,45 +94,59 @@ h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opa
   <p class="meta">Last test: 2026-12-31.</p>
 </header>
 <h2 id="workflows">Filling in the card</h2>
-<p>The model reads one request and fills in the details of a known workflow. A card counts only when every detail is exactly right. Every model gets the same 40 requests for each workflow.</p>
-<p><b>Paused:</b> the test of qwen3:4b on Mac mini, Apple M4, 16 GB stopped after 5 of 11 workflows. The results so far stay in the table.</p>
+<p>The model reads one request and fills in the details of a known workflow. A card counts only when every detail is exactly right. Every model in the current test gets the same 40 requests for each workflow.</p>
+<p><b>Paused:</b> the test of qwen3:4b on Mac mini, Apple M4, 16 GB stopped after 5 of 11 workflows. The results so far stay in the table. They come from the earlier version, which asked for all details in one form, and from other requests, so they cannot be compared with the other columns.</p>
 <div class="tw"><table>
 <tr><th>Workflow</th><th>Apple&#x27;s on-device model, macOS 27.2.1 26B131<br><small>Mac mini, Apple M4, 16 GB</small></th><th>Qwen4-35B-A3B-Uncensored, IQ3_XXS<br><small>Mac mini, Apple M4, 16 GB</small></th><th>qwen3:4b<br><small>Mac mini, Apple M4, 16 GB</small></th></tr>
-<tr><td>Base64, both ways</td><td class="check"><b>38 of 40</b><br>check closely</td><td class="check"><b>32 of 40</b><br>check closely<br><small>8 without an answer</small></td><td class="check"><b>38 of 40</b><br>check closely<br><small>2 without an answer</small></td></tr>
-<tr><td>Change the case of a text</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="often"><b>30 of 40</b><br>often wrong<br><small>10 without an answer</small></td></tr>
-<tr><td>Change the case, then Base64</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="check"><b>39 of 40</b><br>check closely<br><small>1 with a wrong detail</small></td><td class="check"><b>36 of 40</b><br>check closely<br><small>4 without an answer</small></td></tr>
-<tr><td>Computer time to date</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="check"><b>39 of 40</b><br>check closely<br><small>1 without an answer</small></td></tr>
+<tr><td>Base64, both ways</td><td class="certified"><b>40 of 40</b><br>certified<br><small>2 " + ("question" if r["silent"] == 1 else "questions") + f" without an answer</small></td><td class="certified"><b>40 of 40</b><br>certified<br><small>6 " + ("question" if r["silent"] == 1 else "questions") + f" without an answer</small></td><td class="check"><b>38 of 40</b><br>check closely<br><small>2 " + ("question" if r["silent"] == 1 else "questions") + f" without an answer</small></td></tr>
+<tr><td>Change the case of a text</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="often"><b>30 of 40</b><br>often wrong<br><small>10 " + ("question" if r["silent"] == 1 else "questions") + f" without an answer</small></td></tr>
+<tr><td>Change the case, then Base64</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified<br><small>1 " + ("question" if r["silent"] == 1 else "questions") + f" without an answer</small></td><td class="check"><b>36 of 40</b><br>check closely<br><small>4 " + ("question" if r["silent"] == 1 else "questions") + f" without an answer</small></td></tr>
+<tr><td>Computer time to date</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="check"><b>39 of 40</b><br>check closely<br><small>1 " + ("question" if r["silent"] == 1 else "questions") + f" without an answer</small></td></tr>
 <tr><td>Fingerprint of a text</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td></tr>
-<tr><td>Change the case, then fingerprint</td><td class="check"><b>34 of 40</b><br>check closely<br><small>6 with a wrong detail</small></td><td class="certified"><b>40 of 40</b><br>certified</td><td>not tested</td></tr>
-<tr><td>Count a text</td><td class="check"><b>39 of 40</b><br>check closely</td><td class="certified"><b>40 of 40</b><br>certified</td><td>not tested</td></tr>
+<tr><td>Change the case, then fingerprint</td><td class="certified"><b>40 of 40</b><br>certified<br><small>1 " + ("question" if r["silent"] == 1 else "questions") + f" without an answer</small></td><td class="certified"><b>40 of 40</b><br>certified</td><td>not tested</td></tr>
+<tr><td>Count a text</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td><td>not tested</td></tr>
 <tr><td>Change the case, then count</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td><td>not tested</td></tr>
 <tr><td>Read a web page</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td><td>not tested</td></tr>
 <tr><td>Read a web page, then Base64</td><td class="certified"><b>40 of 40</b><br>certified</td><td class="certified"><b>40 of 40</b><br>certified</td><td>not tested</td></tr>
-<tr><td>Bedtime book, six details</td><td class="often"><b>16 of 40</b><br>often wrong<br><small>21 with a wrong detail</small></td><td class="check"><b>32 of 40</b><br>check closely<br><small>6 with a wrong detail</small></td><td>not tested</td></tr>
-<tr><td>Certified</td><td><b>7 of 11</b></td><td><b>8 of 11</b></td><td><b>1 of 5</b></td></tr>
-<tr><td>Typical time for one form</td><td>not kept</td><td>3.4 seconds</td><td>23.8 seconds</td></tr>
+<tr><td>Bedtime book, six details</td><td class="often"><b>28 of 40</b><br>often wrong<br><small>9 with a wrong detail</small></td><td class="certified"><b>40 of 40</b><br>certified</td><td>not tested</td></tr>
+<tr><td>Certified</td><td><b>10 of 11</b></td><td><b>11 of 11</b></td><td><b>1 of 5</b></td></tr>
+<tr><td>Typical time for one form</td><td>0.8 seconds</td><td>4.0 seconds</td><td>23.8 seconds</td></tr>
 </table></div>
 <ul>
-  <li><b>Without an answer:</b> the model thought until its room ran out, or took over two minutes. The person is then asked for the details.</li>
+  <li><b>Without an answer:</b> the model thought until its room ran out, took over two minutes, or its own safety filter refused a harmless request. Code or a second question can still find the detail, so a card can be right all the same. If not, the person is asked.</li>
   <li><b>Certified:</b> right so often that the low end of the 95% range is 90% or more. With 40 requests, one miss is enough to lose it.</li>
   <li><b>Check closely:</b> at least 80% right, but not certified.</li>
   <li><b>Often wrong:</b> below 80%.</li>
 </ul>
 <p>None of these words means that you can skip looking. In this design a person checks every card before anything runs.</p>
+<h2 id="versions">All at once, or one question at a time</h2>
+<p>Until now the model got one form with all the details. Now it gets one small question at a time, and code puts the answers on the card. Both versions got the same new requests, written by a separate AI agent and not read by the one that improved the questions.</p>
+<div class="tw"><table>
+<tr><th></th><th>Apple&#x27;s on-device model, macOS 27.2.1 26B131</th><th>Qwen4-35B-A3B-Uncensored, IQ3_XXS</th></tr>
+<tr><td>Ten small workflows, all at once</td><td>394 of 400</td><td>378 of 400</td></tr>
+<tr><td>Ten small workflows, one at a time</td><td>400 of 400</td><td>400 of 400</td></tr>
+<tr><td>Bedtime book, all at once</td><td>27 of 40<br><small>12 with a wrong detail</small></td><td>40 of 40</td></tr>
+<tr><td>Bedtime book, one at a time</td><td>28 of 40<br><small>9 with a wrong detail</small></td><td>40 of 40</td></tr>
+<tr><td>Certified, all at once</td><td>8 of 11</td><td>8 of 11</td></tr>
+<tr><td>Certified, one at a time</td><td>10 of 11</td><td>11 of 11</td></tr>
+<tr><td>Time for one book card, all at once</td><td>1.3 seconds</td><td>4.0 seconds</td></tr>
+<tr><td>Time for one book card, one at a time</td><td>3.9 seconds</td><td>14.7 seconds</td></tr>
+</table></div>
+<p>The first try at one question at a time made Apple's model worse: 345 of 400 on the ten small workflows, against 391 with one form. It got better when code read plainly named choices itself, and when details already found were crossed out before a second look. Those two scores come from older requests. The bedtime book did not change by more than chance can explain, on either model.</p>
 <h2 id="correction">After one correction</h2>
 <p>A wrong detail was put on the card, and a script said what was wrong, once. This is how often the card was then exactly right.</p>
 <div class="tw"><table>
 <tr><th>Workflow</th><th>Apple&#x27;s on-device model, macOS 27.2.1 26B131<br><small>Mac mini, Apple M4, 16 GB</small></th><th>Qwen4-35B-A3B-Uncensored, IQ3_XXS<br><small>Mac mini, Apple M4, 16 GB</small></th><th>qwen3:4b<br><small>Mac mini, Apple M4, 16 GB</small></th></tr>
-<tr><td>Base64, both ways</td><td>32 of 40</td><td>36 of 40</td><td>not tested</td></tr>
-<tr><td>Change the case of a text</td><td>40 of 40</td><td>40 of 40</td><td>not tested</td></tr>
-<tr><td>Change the case, then fingerprint</td><td>38 of 40</td><td>39 of 40</td><td>not tested</td></tr>
-<tr><td>Bedtime book, six details</td><td>27 of 40</td><td>39 of 40</td><td>not tested</td></tr>
+<tr><td>Base64, both ways</td><td>34 of 40</td><td>38 of 40</td><td>not tested</td></tr>
+<tr><td>Change the case of a text</td><td>30 of 40</td><td>33 of 40</td><td>not tested</td></tr>
+<tr><td>Change the case, then fingerprint</td><td>39 of 40</td><td>37 of 40</td><td>not tested</td></tr>
+<tr><td>Bedtime book, six details</td><td>34 of 40</td><td>37 of 40</td><td>not tested</td></tr>
 </table></div>
 <h2 id="limits">What this table can't tell you</h2>
 <ul>
   <li>A column is about one model version on one kind of device. On yours it can be different.</li>
   <li>The requests were written by an AI, not collected from real people.</li>
-  <li>Apple's model was used while these workflows were improved, and the other models were not. That can favor Apple's.</li>
+  <li>Apple's model was used the most while these workflows were improved, Qwen 4 a little, and qwen3:4b not at all. That can favor Apple's.</li>
   <li>Most workflows here are small. Only the bedtime book is something a person would want for itself.</li>
   <li>While qwen3:4b was tested, something on the test computer stopped its server every ten minutes. The question was then asked again, and it was not counted as a miss. It makes the time for one form longer.</li>
 </ul>
