@@ -286,7 +286,26 @@ h2:hover .alink,h3:hover .alink,tr:hover .alink,li:hover .alink,.alink:focus{opa
 </table></div>
 <p>Every small workflow is now certified on both models. Part of that is code doing more of the work, not the model doing better. The book did not improve by more than chance can explain: on Apple's model it is still not certified, and nine of 40 cards had a wrong detail. The new requests were also easier for the old version than the first set, 27 against 16, so scores from different sets can't be compared. The person's look at the card is still what keeps a wrong name out of a child's book.</p>
 
-<h3 id="r-wrong">5.7 · What did not work</h3>
+<h3 id="r-placebo">5.7 · Is the model more than a placebo?</h3>
+<p><b>This test is still running.</b> The results below are practice results. The final test uses people that nobody who works on the program has read, and this section will be updated with its result, whatever it is.</p>
+<p>A fixed workflow can also just ask: who is the book for? If the person types a name, no model is needed. So we built the book workflow a second time as a script that works with no model at all. It asks for one detail at a time, understands plain answers by rule, and offers buttons when something has to change. That script is the placebo. The same script with a model in it has to beat it, or the model is decoration.</p>
+<p>The rules were written down and saved with a date before the first result:</p>
+<ol>
+  <li id="p-helps"><b>It helps.</b> With the model, at least 20 more of 200 made-up people get exactly the card they wanted, and the difference is more than chance (p below 0.05).</li>
+  <li id="p-harm"><b>It does no harm.</b> Of the plain answers the script takes correctly, the model spoils at most 1 in 300.</li>
+  <li id="p-worth"><b>It is worth having.</b> It closes at least half of the distance between no model and an advanced model in the same place.</li>
+  <li id="p-earn"><b>Each use earns its place.</b> A use of the model that changes nothing is taken out.</li>
+</ol>
+<p>If the model fails the first two, the script ships without it.</p>
+<p>Practice taught three things. First, rules look better than they are on the people they were written for: 76 of 80, and then 60 and 61 of 80 on two groups they had never met. Second, a small model that may overrule the rules does damage: 58 of 80, where the script alone had 76. Third, its second opinion is worth a lot if it is used narrowly. Apple's model often copies the whole reply back, so a longer answer than the rule's is ignored, and a shorter or different one is taken:</p>
+<div class="tw"><table>
+<tr><th>Practice, plain answers</th><th>Script alone</th><th>With Apple's model</th></tr>
+<tr><td>Group B, where this use was found</td><td>102 of 120</td><td>113 of 120</td></tr>
+<tr><td>Group C, not looked at before</td><td>95 of 120</td><td>108 of 120, one of them spoiled</td></tr>
+</table></div>
+<p>In whole conversations with group B, the script alone got 60 of 80 right, 67 with Apple's model and 69 with an advanced one (Claude Opus 5.6). Asking a model what kind of reply came back, an answer, a correction or a question, added almost nothing: none for Apple's model, one person for the advanced one.</p>
+<p>These people are made up, by AI agents. They can show that the model does something. They can't show that real people like it.</p>
+<h3 id="r-wrong">5.8 · What did not work</h3>
 <ul>
   <li id="w-finished"><b>Asking the model whether it is finished.</b> For 43 requests with one job, two versions of that question were right 23 and 6 times. Leaving it to the tool choice was right 36 times. What helped was code: a second tool is offered only when the request has a word for it.</li>
   <li id="w-twice"><b>Asking the model once more about an empty blank.</b> It found something nobody had said. With that extra question the book got 28 of 40 in its certificate test, with ten wrong values on cards. It was removed. A second look came back in 5.6, with the found details crossed out.</li>
